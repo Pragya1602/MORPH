@@ -55,20 +55,24 @@ class VAE(nn.Module):
 
         return reconstruction, mu, logvar
 
-def vae_loss(reconstruction, x, mu, logvar):
+
+def vae_loss(reconstruction, x, mu, logvar, beta=1.0):
 
     x = x.view(x.size(0), -1)
 
+    # Reconstruction loss
     reconstruction_loss = F.binary_cross_entropy(
         reconstruction,
         x,
         reduction="sum"
     )
 
+    # KL divergence
     kl_divergence = -0.5 * torch.sum(
         1 + logvar - mu.pow(2) - logvar.exp()
     )
 
-    total_loss = reconstruction_loss + kl_divergence
+    # Beta-VAE objective
+    total_loss = reconstruction_loss + beta * kl_divergence
 
     return total_loss, reconstruction_loss, kl_divergence
