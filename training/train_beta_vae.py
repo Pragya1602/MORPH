@@ -13,7 +13,7 @@ def train():
     LEARNING_RATE = 0.001
 
     # Our experimental beta value
-    BETA = 2.0
+    BETA = 4.0
 
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
@@ -87,7 +87,7 @@ def train():
 
     torch.save(
         model.state_dict(),
-        "checkpoints/vae_beta2.pth"
+        "checkpoints/vae_beta4.pth"
     )
 
     print("\nBeta-VAE training completed!")
